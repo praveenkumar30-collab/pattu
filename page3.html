@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page 3</title>
+    <style>
+        body {
+            background-color: skyblue;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            font-family: Arial;
+            padding-left: 60px;
+        }
+
+        .text span,
+        .text2 span {
+            font-size: 30px;
+            color: black;
+            opacity: 0;
+            display: inline-block;
+            animation: fadeMove 0.8s ease forwards;
+        }
+
+        .text span:nth-child(1) { animation-delay: 0s; }
+        .text span:nth-child(2) { animation-delay: 0.6s; }
+        .text span:nth-child(3) { animation-delay: 1.2s; }
+        .text span:nth-child(4) { animation-delay: 1.8s; }
+
+        .text2 {
+            margin-top: 20px;
+        }
+
+        .text2 span:nth-child(1) { animation-delay: 2.4s; }
+        .text2 span:nth-child(2) { animation-delay: 3s; }
+        .text2 span:nth-child(3) { animation-delay: 3.6s; }
+
+        @keyframes fadeMove {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .next-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TEXT 1 -->
+<div class="text">
+    <span>Happy birthday pattu</span>
+    <span>life long happy ya eru na un kuda tha erupa ne athukum feel panna kuda thu</span>
+    <span>ne enoda ennoru amma en kutti pulla,en pattu ma,en thanga pulla,en alagu pulla ,en alagiii ,en viram ,en pattu ,en chello,en pattu kutti ,en alagu kutti</span>
+    <span>Enjoy your day 🎉</span>
+</div>
+
+<!-- TEXT 2 -->
+<div class="text2">
+    <span>entha page ah click pannu</span>
+    <span>un favorite song varum</span>
+    <span>❤️</span>
+</div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="KODIARUVI.mp3" type="audio/mpeg">
+</audio>
+
+<!-- NEXT BUTTON -->
+<button class="next-btn" onclick="goNext()">NEXT</button>
+
+<!-- ✅ CLEAN SCRIPT -->
+<script>
+    const music = document.getElementById("bgMusic");
+    let started = false;
+
+    // Play music on first click anywhere
+    document.body.addEventListener("click", function () {
+        if (!started) {
+            music.play().then(() => {
+                started = true;
+                // Save music state to continue on next page
+                localStorage.setItem("playMusic", "yes");
+            }).catch(err => {
+                console.log("Autoplay blocked:", err);
+            });
+        }
+    }, { once: true });
+
+    function goNext() {
+        // Optional: save music state
+        localStorage.setItem("playMusic", "yes");
+        window.location.href = "page4.html";
+    }
+</script>
+
+</body>
+</html>

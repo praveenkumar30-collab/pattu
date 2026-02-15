@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        body {
+            background-color: skyblue;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+
+        h2, label, p {
+            color: red;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .error {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>LOGIN</h2>
+
+    <label>Username</label><br>
+    <input type="text" id="username"><br>
+
+    <label>Password</label><br>
+    <input type="password" id="password"><br>
+
+    <p class="error" id="errorMsg"></p>
+
+    <button onclick="login()">NEXT</button>
+</div>
+
+<script>
+    function login() {
+        const correctUsername = "subhasri";
+        const correctPassword = "2006";
+
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+        let errorMsg = document.getElementById("errorMsg");
+
+        if (username !== correctUsername && password !== correctPassword) {
+            errorMsg.textContent = "USERNAME AND PASSWORD ARE INCORRECT";
+        } 
+        else if (username !== correctUsername) {
+            errorMsg.textContent = "USERNAME IS INCORRECT";
+        } 
+        else if (password !== correctPassword) {
+            errorMsg.textContent = "PASSWORD IS INCORRECT";
+        } 
+        else {
+            window.location.href = "page2.html";
+        }
+    }
+</script>
+
+</body>
+</html>

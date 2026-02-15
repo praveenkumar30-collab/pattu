@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Amma</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: skyblue;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+
+        h1 {
+            color: red;
+            font-size: 50px;
+            z-index: 10;
+            text-shadow: 2px 2px white;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 24px;
+            color: red;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        .next-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+<h1>HAPPY BIRTHDAY AMMA ❤️</h1>
+
+<!-- 🎵 MUSIC FROM FILE -->
+<audio id="bgMusic" autoplay loop>
+    <source src="amma_song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ❤️ NEXT BUTTON -->
+<button class="next-btn" onclick="goNext()">NEXT</button>
+
+<script>
+    function goNext() {
+        window.location.href = "page3.html";
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
